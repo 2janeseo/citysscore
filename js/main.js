@@ -279,5 +279,6 @@ function route(){const h=location.hash.slice(1)||'home';const isPart=!!byId[h];
  document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('on',a.dataset.nav===h||(isPart&&a.dataset.nav==='parts')));
  if(isPart||h==='ensemble')requestAnimationFrame(layoutWheel);scrollTo(0,0)}
 if(location.hash){history.replaceState(null,'',location.pathname+location.search)}
+function fitStage(){const hh=(document.querySelector('header')||{}).offsetHeight||64;document.documentElement.style.setProperty('--fs',Math.min(innerWidth/1440,(innerHeight-hh)/836));['part','ensemble'].forEach(id=>{const e=document.getElementById(id);if(e)e.style.top=hh+'px'})}addEventListener('resize',fitStage);fitStage();
 addEventListener('hashchange',route);route();
 }
