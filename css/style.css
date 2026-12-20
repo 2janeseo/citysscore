@@ -1,0 +1,105 @@
+/* City Score — styles */
+:root{color-scheme:dark;--bg:#1c1c1c;--panel:#252525;--panel2:#202020;--ink:#fff;--mute:#9b9b9b;--line:rgba(255,255,255,.12);--mint:#cff3c4;--sky:#a9ddea;--dusty:#94afc3;--green:#34d46e;--blue2:#6e8ca8;--dark:#141414}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.55 "Gothic A1","Archivo",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px solid var(--sky);outline-offset:3px}
+.en{font-family:"Archivo",sans-serif}.mono{font-family:"Geist Mono",ui-monospace,monospace}
+.view{display:none;min-height:calc(100vh - 64px)}.view.on{display:block}
+.glowbox{border:2px solid transparent;background:linear-gradient(var(--panel),var(--panel)) padding-box,linear-gradient(90deg,var(--dusty),var(--sky),var(--mint)) border-box;border-radius:24px;box-shadow:0 0 18px rgba(169,221,234,.18),0 16px 32px -12px rgba(0,0,0,.6)}
+.btn{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 12px 0 22px;border-radius:999px;font:600 14px "Gothic A1";background:var(--mint);color:var(--dark);transition:background .15s,color .15s}
+.btn i{width:26px;height:26px;border-radius:50%;background:var(--dark);display:grid;place-items:center;overflow:hidden;transition:background .15s}
+.btn i svg{transition:transform .25s}.btn:hover{background:var(--dark);color:var(--mint)}.btn:hover i{background:var(--mint)}.btn:hover i svg{transform:translateX(3px)}.btn:hover i path{stroke:var(--dark)}
+.btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}.btn.ghost i{background:#fff}.btn.ghost i path{stroke:var(--dark)}.btn.ghost:hover{background:#fff;color:var(--dark)}.btn.ghost:hover i{background:var(--dark)}.btn.ghost:hover i path{stroke:#fff}
+.label{font:600 11px "Archivo";letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+header{position:sticky;top:0;z-index:30;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 40px;background:rgba(28,28,28,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{font:700 20px "Archivo";letter-spacing:-.04em;text-transform:uppercase;white-space:nowrap}
+nav{display:flex;gap:32px;font:500 13px "Archivo"}
+nav a{opacity:.75;padding:6px 0;border-bottom:1px solid transparent}nav a:hover{opacity:1}nav a.on{opacity:1;border-color:var(--mint)}
+.snd{font:600 11px "Archivo";letter-spacing:.04em;text-transform:uppercase;padding:7px 12px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);margin-left:24px;color:var(--mute)}
+.snd.on{color:var(--dark);background:var(--mint);box-shadow:none}
+@media(max-width:700px){header{padding:0 16px}.logo{font-size:16px}nav{gap:12px;font-size:12px}.snd{margin-left:10px;padding:6px 8px;font-size:9px;white-space:nowrap}}
+
+#home{position:relative;overflow:hidden;min-height:calc(100vh - 64px);padding:44px 80px 40px;flex-direction:column}#home.on{display:flex}
+.htop{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;padding-bottom:36px;border-bottom:1px solid var(--line);position:relative;z-index:2}
+.hcopy{max-width:460px}.hcopy p{margin:14px 0 22px;font-size:15px;line-height:1.75;color:#e8e8e8}
+.hcopy .btns{display:flex;gap:12px;flex-wrap:wrap}
+.stats{display:flex;gap:48px}.stats b{display:block;font:400 20px "Archivo";margin-top:4px}
+.hbot{flex:1;display:flex;flex-direction:column;justify-content:center;padding-top:24px;position:relative;z-index:1}
+.kr{font:700 36px "Gothic A1";letter-spacing:-.03em;color:var(--mint);margin:0 0 6px}
+.big{font:400 clamp(64px,10.4vw,150px)/.9 "Archivo";letter-spacing:-.05em;margin:0;text-transform:uppercase;pointer-events:none}
+.hmeta{position:absolute;right:80px;bottom:40px;text-align:right;font:500 11px/1.6 "Archivo";letter-spacing:.04em;color:rgba(255,255,255,.5);z-index:2}
+#trail{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+#trail text{font:600 17px "Archivo";text-anchor:middle;dominant-baseline:central}
+.hint{position:absolute;z-index:4;font:600 10px "Archivo";letter-spacing:.06em;color:var(--dusty);pointer-events:none;transition:opacity .4s;opacity:0}.hint.on{opacity:1}
+@media(max-width:800px){#home{padding:28px 20px}.hmeta{right:20px}.stats{gap:24px}}
+
+#parts{position:relative;overflow:hidden;padding:36px 0 32px}
+.phead{padding:0 80px;display:flex;justify-content:space-between;align-items:flex-end}
+.phead h2{font:600 28px "Gothic A1";letter-spacing:-.03em;margin:6px 0 0}
+.stage3d{position:relative;height:560px;perspective:1500px;margin-top:10px;touch-action:pan-y;cursor:grab}
+.shelf{position:absolute;inset:0;transform-style:preserve-3d}
+.pc{position:absolute;left:50%;top:50%;width:240px;height:320px;padding:16px 16px 18px;border-radius:20px;background:#1d1d1d;border:1.5px solid rgba(255,255,255,.12);display:flex;flex-direction:column;gap:10px;transition:transform .6s cubic-bezier(.2,.7,.2,1),opacity .4s,box-shadow .4s,border-color .4s;cursor:pointer;user-select:none}
+.pc.on{border:2px solid var(--mint);box-shadow:0 0 12px rgba(207,243,196,.7),0 0 30px rgba(207,243,196,.3)}
+.pc .t{display:flex;justify-content:space-between;font:600 11px "Archivo";letter-spacing:.03em}.pc .t span:last-child{font:400 11px "Geist Mono";color:var(--mute)}
+.pc svg{width:208px;height:150px;border-radius:10px;flex:none}
+.pc h3{margin:0;font:700 26px "Gothic A1";letter-spacing:-.03em}.pc .e{font:700 13px "Archivo";text-transform:uppercase;letter-spacing:-.02em}.pc .f{font:400 11px "Geist Mono";color:#cfcfcf}
+.glass{position:absolute;border-radius:50%;background:rgba(255,255,255,.18);backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.5),0 8px 24px -6px rgba(0,0,0,.4);display:grid;place-items:center;z-index:5;transition:opacity .3s}
+.pfoot{display:flex;flex-direction:column;align-items:center;gap:16px;margin-top:6px}
+.pfoot p{margin:0;color:#ccc;font-size:13px}
+.dots{display:flex;gap:6px}.dots i{width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,.2);transition:width .3s,background .3s}.dots i.on{width:20px;background:var(--mint)}
+.bh{display:flex;flex-direction:column;align-items:center;gap:14px}.selbar{display:none;align-items:center;gap:20px}.sel .selbar{display:flex}.sel .browse{display:none!important}
+.closeb{position:absolute;left:80px;top:34px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.12);display:none;place-items:center;z-index:6}.sel .closeb{display:grid}.sel .phead{padding-left:144px}
+@media(max-width:800px){.phead{padding:0 20px}.stage3d{height:460px}.stage3d .shelf{transform:scale(.78)}.closeb{left:20px}.sel .phead{padding-left:76px}}
+
+#part,#ensemble{display:none}#part.on,#ensemble.on{display:grid}
+.pgrid{grid-template-columns:256px minmax(0,1fr);min-height:calc(100vh - 64px)}
+.side{position:relative;border-right:1px solid var(--line);overflow:hidden;height:calc(100vh - 64px);position:sticky;top:64px;touch-action:none}
+.wheel{position:absolute;inset:0;touch-action:none}
+.wheel span{position:absolute;left:0;top:0;white-space:nowrap;font:500 19px "Archivo";letter-spacing:-.02em;transform-origin:0 50%;cursor:pointer;will-change:transform}
+.wheel span.cur{font-weight:600;font-size:22px}
+.wheel i{position:absolute;width:12px;height:12px;border-radius:50%;background:var(--mint);box-shadow:0 0 10px rgba(207,243,196,.7);left:86px}
+.main{padding:28px 40px 40px;display:flex;flex-direction:column;gap:16px}
+.crumb{font:500 11px "Archivo";color:var(--mute)}
+.ttl{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}.ttl h1{margin:0;font:700 36px "Gothic A1";letter-spacing:-.03em}.ttl span{font:500 22px "Archivo";letter-spacing:-.02em}
+.desc{margin:-4px 0 0;color:#e2e2e2;font-size:14px}
+.cards2{display:grid;grid-template-columns:minmax(0,1.23fr) minmax(0,1fr);gap:16px}
+.card{padding:14px 20px 16px}.card h4{margin:0 0 8px;font:600 12px "Archivo";letter-spacing:.03em;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+.card pre{margin:0;font:500 13px/1.35 "Geist Mono";white-space:pre-wrap}
+.map{display:grid;grid-template-columns:64px 1fr;gap:6px 12px;font-size:13px}.map b{font:600 12px "Archivo";color:var(--mint)}
+.stage{padding:12px 16px 8px}.stage .sh{display:flex;justify-content:space-between;align-items:center;margin:2px 4px 10px}.stage .sh .ax{font:400 10px "Archivo";color:var(--mute);margin-left:24px}
+.live{font:600 10px "Archivo";letter-spacing:.06em;display:flex;align-items:center;gap:6px}.live i{width:7px;height:7px;border-radius:50%;background:var(--dusty)}.playing .live i{background:var(--mint);box-shadow:0 0 8px var(--mint)}
+.roll{width:100%;height:auto;display:block}
+.trans{display:flex;align-items:center;gap:20px;padding:12px 20px;border-radius:24px}
+.pb{width:44px;height:44px;border-radius:50%;background:var(--mint);display:grid;place-items:center;flex:none;box-shadow:0 6px 14px -4px rgba(207,243,196,.4)}
+.sb{width:36px;height:36px;border-radius:50%;background:var(--dusty);display:grid;place-items:center;flex:none}
+.tm{font:500 13px "Archivo";white-space:nowrap}
+.prog{flex:1;height:20px;position:relative;cursor:pointer}.prog::before{content:"";position:absolute;left:0;right:0;top:8px;height:4px;border-radius:2px;background:rgba(255,255,255,.15)}
+.prog b{position:absolute;left:0;top:8px;height:4px;border-radius:2px;background:#fff}.prog u{position:absolute;top:3px;width:14px;height:14px;border-radius:50%;background:#1c1c1c;border:3px solid #fff;margin-left:-7px}
+.meta{display:flex;gap:26px}.meta div{font:400 16px "Archivo"}.meta small{display:block;font:600 9px "Archivo";letter-spacing:.06em;color:var(--mute);text-transform:uppercase}
+@media(max-width:900px){.pgrid{grid-template-columns:1fr}.side{position:relative;top:0;height:64px;border-right:0;border-bottom:1px solid var(--line)}.main{padding:20px 16px}.cards2{grid-template-columns:1fr}.meta{gap:14px}.meta div{font-size:13px}.trans{flex-wrap:wrap}}
+
+.mixer{padding:28px 20px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:6px;height:calc(100vh - 64px);position:sticky;top:64px}
+.mrow{display:flex;align-items:center;gap:8px}
+.mrow .nm{flex:1;display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:12px;background:var(--mint);color:var(--dark);transition:background .2s,color .2s,opacity .2s}
+.mrow.off .nm{background:transparent;color:#fff;opacity:.45}
+.mrow .nm i{width:10px;height:10px;border-radius:3px;flex:none}.mrow .nm small{display:block;font:400 9px "Archivo";opacity:.7}.mrow .nm b{font:500 13px "Gothic A1"}
+.mrow button{width:26px;height:26px;border-radius:6px;font:500 10px "Archivo";box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}.mrow button.on{background:var(--sky);color:var(--dark);box-shadow:none}
+.now{min-width:150px}.now div{display:flex;align-items:center;gap:8px;margin:6px 0}.now b{font:600 14px "Archivo";width:28px}.now small{color:var(--mute);font-size:11px}
+.estage{display:block}#eart svg{width:100%;height:auto;display:block}
+@media(max-width:900px){.mixer{position:relative;top:0;height:auto;flex-direction:row;flex-wrap:wrap;border-right:0}.mrow{flex:1 1 45%}.estage{grid-template-columns:1fr}}
+
+#formula{position:relative;overflow:hidden;height:calc(100vh - 64px);min-height:760px;user-select:none;-webkit-user-select:none}
+.ring{position:absolute;inset:0}
+.fc{position:absolute;left:0;top:0;width:150px;height:158px;border-radius:28px;background:#1a1a1a;border:2px solid var(--c);box-shadow:0 0 12px color-mix(in srgb,var(--c) 70%,transparent),0 0 30px color-mix(in srgb,var(--c) 32%,transparent);padding:14px 16px;display:flex;flex-direction:column;justify-content:space-between;cursor:grab;user-select:none;-webkit-user-drag:none}#formula{touch-action:pan-y}
+.fc small{font:600 10px "Gothic A1";color:var(--c)}.fc pre{margin:0;font:500 11px/1.35 "Geist Mono";color:#fff;white-space:pre}.fc em{font:600 10px "Gothic A1";color:var(--c);font-style:normal;align-self:flex-end}
+.fc:hover{z-index:3}
+.fhero{position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);text-align:center;width:min(640px,90%);z-index:2}
+.pill{display:inline-block;padding:5px 12px;border-radius:999px;background:var(--dusty);color:var(--dark);font:600 11px "Archivo";letter-spacing:.03em}
+.fhero h2{font:700 clamp(36px,4.2vw,54px)/1.12 "Gothic A1";letter-spacing:-.04em;margin:18px 0}
+.fhero p{color:#d8d8d8;font-size:15px;line-height:1.6;margin:0 0 22px}
+@media(max-width:760px){#formula{height:auto;min-height:0;padding:28px 16px}.fhero{position:relative;left:auto;top:auto;transform:none;margin:0 auto 28px}.ring{position:relative;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;justify-items:center}.fc{position:relative;transform:none!important}}

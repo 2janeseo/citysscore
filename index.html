@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>City Score — 도시의 악보</title>
+<meta name="claude:search" content="City Score is an interactive web score that turns city rules — traffic signals, bus intervals, footsteps, tactile paving, crosswalks and building heights — into math functions and plays their graphs as music. Visitors pick a part from a 3D card carousel or a ring of formula cards, watch a piano roll and keyboard light up as it plays, or hear all seven parts together as an ensemble. Dark interface with soft mint and sky glows, cursor trail of letter circles.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Gothic+A1:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+ <linearGradient id="gR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9881"/><stop offset=".5" stop-color="#fcd3c9"/><stop offset="1" stop-color="#ff9881"/></linearGradient>
+ <linearGradient id="gG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#46d8be"/><stop offset=".5" stop-color="#c2f0f8"/><stop offset="1" stop-color="#46d8be"/></linearGradient>
+ <linearGradient id="gY" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7cc52"/><stop offset=".5" stop-color="#ffeaa8"/><stop offset="1" stop-color="#f7cc52"/></linearGradient>
+ <linearGradient id="gX" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8cef99"/><stop offset=".25" stop-color="#8adcf2"/><stop offset=".75" stop-color="#8adcf2"/><stop offset="1" stop-color="#8df099"/></linearGradient>
+ <linearGradient id="gBar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe18a"/><stop offset=".6" stop-color="#ffb74a"/></linearGradient>
+ <radialGradient id="gDot"><stop offset="0" stop-color="#ffe18a"/><stop offset=".6" stop-color="#ffb74a"/></radialGradient>
+ <linearGradient id="gCurve" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8adcf2"/><stop offset=".5" stop-color="#8adcf2"/><stop offset="1" stop-color="#8ce3a6"/></linearGradient>
+ <radialGradient id="gLime"><stop offset="0" stop-color="#ebf7a8"/><stop offset=".45" stop-color="#d9f29e"/><stop offset=".72" stop-color="#b8eba8"/><stop offset=".86" stop-color="#8fd9f2"/><stop offset=".97" stop-color="#8fd9f2"/><stop offset="1" stop-color="#8fd9f2" stop-opacity="0"/></radialGradient>
+ <radialGradient id="rCoral"><stop offset="0" stop-color="#34d46e"/><stop offset=".44" stop-color="#34d46e"/><stop offset=".72" stop-color="#8adcf2"/><stop offset=".99" stop-color="#8ce3a6" stop-opacity=".75"/><stop offset="1" stop-color="#8ce3a6" stop-opacity="0"/></radialGradient>
+ <radialGradient id="rCream"><stop offset="0" stop-color="#f3f7c8"/><stop offset=".44" stop-color="#bdecc6"/><stop offset=".72" stop-color="#8adcf2"/><stop offset=".99" stop-color="#8ce3a6" stop-opacity=".75"/><stop offset="1" stop-color="#8ce3a6" stop-opacity="0"/></radialGradient>
+ <radialGradient id="rSky"><stop offset="0" stop-color="#8adcf2"/><stop offset=".72" stop-color="#8adcf2"/><stop offset=".99" stop-color="#8ce3a6" stop-opacity=".75"/><stop offset="1" stop-color="#8ce3a6" stop-opacity="0"/></radialGradient>
+ <radialGradient id="rDeep"><stop offset="0" stop-color="#1fa650"/><stop offset=".44" stop-color="#1fa650"/><stop offset=".72" stop-color="#8adcf2"/><stop offset=".99" stop-color="#8ce3a6" stop-opacity=".75"/><stop offset="1" stop-color="#8ce3a6" stop-opacity="0"/></radialGradient>
+ <radialGradient id="rMint"><stop offset="0" stop-color="#cff3c4"/><stop offset=".38" stop-color="#cff3c4"/><stop offset=".66" stop-color="#a9ddea"/><stop offset=".95" stop-color="#94afc3" stop-opacity=".8"/><stop offset="1" stop-color="#94afc3" stop-opacity="0"/></radialGradient>
+ <filter id="fR" x="-30%" y="-300%" width="160%" height="700%"><feDropShadow dx="0" dy="0" stdDeviation="3" flood-color="#e2735a" flood-opacity=".6"/><feDropShadow dx="0" dy="0" stdDeviation="7" flood-color="#e2735a" flood-opacity=".25"/></filter>
+ <filter id="fG" x="-30%" y="-300%" width="160%" height="700%"><feDropShadow dx="0" dy="0" stdDeviation="3" flood-color="#8adcf2" flood-opacity=".6"/><feDropShadow dx="0" dy="0" stdDeviation="7" flood-color="#8adcf2" flood-opacity=".25"/></filter>
+ <filter id="fY" x="-100%" y="-300%" width="300%" height="700%"><feDropShadow dx="0" dy="0" stdDeviation="3" flood-color="#f2cc5c" flood-opacity=".6"/><feDropShadow dx="0" dy="0" stdDeviation="7" flood-color="#f2cc5c" flood-opacity=".25"/></filter>
+ <filter id="fX" x="-60%" y="-60%" width="220%" height="220%"><feDropShadow dx="0" dy="0" stdDeviation="2.2" flood-color="#8ce3a6" flood-opacity=".4"/></filter>
+ <filter id="fRing" x="-60%" y="-60%" width="220%" height="220%"><feDropShadow dx="0" dy="0" stdDeviation="2" flood-color="#8ce3a6" flood-opacity=".45"/></filter>
+ <filter id="fMint" x="-60%" y="-60%" width="220%" height="220%"><feDropShadow dx="0" dy="0" stdDeviation="2.5" flood-color="#a9ddea" flood-opacity=".5"/></filter>
+ <filter id="fLime" x="-60%" y="-60%" width="220%" height="220%"><feDropShadow dx="0" dy="0" stdDeviation="2" flood-color="#8fd9f2" flood-opacity=".45"/></filter>
+ <filter id="fBlur" x="-10%" y="-30%" width="120%" height="160%"><feGaussianBlur stdDeviation="4"/></filter>
+ <filter id="fKey" x="-40%" y="-80%" width="180%" height="260%"><feDropShadow dx="0" dy="0" stdDeviation="4" flood-color="#ffffff" flood-opacity=".35"/></filter>
+</defs>
+</svg>
+
+<header>
+ <a class="logo" href="#home">City Score.</a>
+ <div style="display:flex;align-items:center">
+  <nav><a href="#parts" data-nav="parts">Parts</a><a href="#ensemble" data-nav="ensemble">Ensemble</a><a href="#formula" data-nav="formula">Formula</a></nav>
+  <button class="snd" id="snd" aria-pressed="false">Sound off</button>
+ </div>
+</header>
+
+<!-- ===================== HOME ===================== -->
+<section class="view" id="home">
+ <div class="htop">
+  <div class="hcopy">
+   <div class="label" style="color:var(--dusty)">A mathematical score of the city</div>
+   <p>신호등, 버스, 발걸음, 점자블록, 건물 등 도시의 규칙을 함수로 옮기고 그래프를 악보로 바꿨습니다. 오브젝트를 골라 하나씩 듣거나, 모든 파트를 합쳐 전체 합주로 들어보세요.</p>
+   <div class="btns">
+    <a class="btn" href="#ensemble">전체 합주 듣기 <i><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 12h12M13 7l5 5-5 5" stroke="#cff3c4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
+    <a class="btn ghost" href="#parts">파트별로 듣기 <i><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 12h12M13 7l5 5-5 5" stroke="#141414" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
+   </div>
+  </div>
+  <div class="stats">
+   <div><span class="label">Parts</span><b>7</b></div><div><span class="label">Length</span><b>600 s</b></div><div><span class="label">Cycle</span><b>120 s</b></div><div><span class="label">Tempo</span><b>117 BPM</b></div>
+  </div>
+ </div>
+ <div class="hbot">
+  <p class="kr">도시의 악보</p>
+  <h1 class="big" id="bigTitle">City<br>Score.</h1>
+ </div>
+ <div class="hmeta">7 parts · 1 ensemble<br>Move your cursor — every circle is a note</div>
+ <svg id="trail" aria-hidden="true">
+  <defs>
+   <filter id="goo" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+    <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="b"/>
+    <feColorMatrix in="b" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 26 -11" result="g"/>
+    <feMorphology in="g" operator="erode" radius="1.6" result="e"/>
+    <feComposite in="g" in2="e" operator="out" result="rim"/>
+    <feFlood flood-color="#232526"/><feComposite in2="g" operator="in" result="body"/>
+    <feGaussianBlur in="rim" stdDeviation="3.5" result="rb"/>
+    <feFlood flood-color="#cff3c4" flood-opacity=".5"/><feComposite in2="rb" operator="in" result="ig0"/>
+    <feComposite in="ig0" in2="g" operator="in" result="ig"/>
+    <feFlood flood-color="#a9ddea"/><feComposite in2="rim" operator="in" result="rimc"/>
+    <feGaussianBlur in="rimc" stdDeviation="6" result="og"/>
+    <feMerge><feMergeNode in="og"/><feMergeNode in="body"/><feMergeNode in="ig"/><feMergeNode in="rimc"/></feMerge>
+   </filter>
+  </defs>
+  <g id="ripples"></g><g id="blobs" filter="url(#goo)"></g><g id="letters"></g>
+ </svg>
+ <div class="hint" id="hint">MOVE YOUR CURSOR</div>
+</section>
+
+<!-- ===================== PARTS (carousel) ===================== -->
+<section class="view" id="parts">
+ <button class="closeb" id="closeSel" aria-label="닫기"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 3l10 10M13 3L3 13" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></button>
+ <div class="phead"><div><div class="label" style="color:#fff">Parts</div><h2>도시의 일곱 파트</h2></div><div class="mono" id="pcount" style="color:var(--mute);font-size:12px">01 / 07</div></div>
+ <div class="stage3d" id="stage3d" tabindex="0" aria-label="파트 카드 캐러셀, 좌우 화살표로 돌리기">
+  <div class="shelf" id="shelf"></div>
+  <button class="glass browse" id="gplay" style="left:calc(50% - 46px);top:calc(50% - 14px);width:92px;height:92px" aria-label="가운데 파트 듣기"><svg width="30" height="34" viewBox="0 0 30 34"><path d="M4 3L27 17L4 31Z" fill="#fff"/></svg></button>
+ </div>
+ <div class="pfoot">
+  <div class="browse bh"><p>← 드래그·스크롤로 돌리고, 카드를 눌러 선택하세요 →</p><div class="dots" id="pdots"></div></div>
+  <div class="selbar"><a class="btn" id="selGo" href="#traffic">신호등 악보 듣기 <i><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 12h12M13 7l5 5-5 5" stroke="#cff3c4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a><span id="selInfo" style="font-size:13px;color:#ccc"></span></div>
+ </div>
+</section>
+
+<!-- ===================== PART DETAIL (shared view) ===================== -->
+<section class="view pgrid" id="part">
+ <aside class="side" id="pside"><div class="wheel" id="wheel"></div></aside>
+ <div class="main" id="pmain">
+  <div class="crumb" id="pcrumb"></div>
+  <div class="ttl"><h1 id="pko"></h1><span id="pen"></span></div>
+  <p class="desc" id="pdesc"></p>
+  <div class="cards2">
+   <div class="card glowbox"><h4>Function</h4><pre id="pfx"></pre></div>
+   <div class="card glowbox"><h4>Sound mapping</h4><div class="map" id="pmap"></div></div>
+  </div>
+  <div class="stage glowbox" id="pstage"><div class="sh"><span><b class="en" style="font-size:11px;letter-spacing:.06em">ROLL</b><span class="ax" id="pax"></span></span><span class="live"><i></i><span>PLAYING</span></span></div><svg class="roll" id="proll" viewBox="0 0 1080 360" aria-label="피아노 롤 그래프"></svg></div>
+  <div class="trans glowbox" id="ptrans"></div>
+ </div>
+</section>
+
+<!-- ===================== ENSEMBLE ===================== -->
+<section class="view pgrid" id="ensemble">
+ <aside class="side" id="eside"></aside>
+ <div class="main">
+  <div class="crumb">Ensemble · All parts</div>
+  <div class="ttl"><h1>전체 합주</h1><span>Ensemble — 7 parts, one score</span></div>
+  <p class="desc">모든 그래프 요소를 한 장의 악보로 겹쳤습니다. 재생선이 지나가는 위치의 막대와 점이 그 높이의 건반을 동시에 누릅니다.</p>
+  <div class="stage glowbox" id="estage"><div class="sh"><span><b class="en" style="font-size:11px;letter-spacing:.06em">ROLL — ALL PARTS</b><span class="ax">원본 그래픽 그대로 · 요소의 높이 = 건반 위치</span></span><span class="live"><i></i><span id="elive">PLAYING · 0 PARTS</span></span></div>
+   <div class="estage"><div id="eart" aria-label="전체 합주 악보 — 원본 그래픽"><p style="color:var(--mute);font-size:13px;padding:40px">악보를 불러오는 중…</p></div></div></div>
+  <div class="trans glowbox" id="etrans"></div>
+ </div>
+</section>
+
+<!-- ===================== FORMULA ===================== -->
+<section class="view" id="formula">
+ <div class="ring" id="ring"></div>
+ <div class="fhero">
+  <span class="pill">FORMULA · 7 FUNCTIONS</span>
+  <h2>도시를 읽는<br>일곱 개의 공식</h2>
+  <p>신호의 주기, 버스의 거리, 발걸음의 리듬, 블록의 배열, 건물의 높이.<br>카드를 누르면 그 공식의 그래프와 소리를 바로 들을 수 있습니다.</p>
+  <a class="btn" href="#ensemble">공식으로 연주하기 <i><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 12h12M13 7l5 5-5 5" stroke="#cff3c4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
+ </div>
+</section>
+
+<script src="js/main.js"></script>
+</body>
+</html>
